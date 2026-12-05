@@ -4,7 +4,8 @@ const crypto = require('crypto');
 const path = require('path');
 const app = express();
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req,res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/oud-ameer.jpg', (req,res) => res.sendFile(path.join(__dirname, 'oud-ameer.jpg')));
 
 const keyId = process.env.RAZORPAY_KEY_ID;
 const keySecret = process.env.RAZORPAY_KEY_SECRET;
